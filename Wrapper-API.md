@@ -65,3 +65,42 @@ void drawpoly(lua_State *L,
 + uv2 : 頂点2に対応するオブジェクトの画像の座標
 + uv3 : 頂点3に対応するオブジェクトの画像の座標
 + alpha : 不透明度(0.0=透明/1.0=不透明)
+
+## load
+```cpp
+template <typename... Parms>
+void load(lua_State *L, Parms... parms);
+```
+### Args
++ params : 可変長引数 obj.loadと同様
+
+## setfont
+```cpp
+template <typename... Parms>
+void setfont(lua_State *L, const std::string &name, double size, Parms... parms);
+```
+### Args
++ name : フォント名
++ size : フォントサイズ
++ params : 可変長引数 obj.setfontと同様
+
+## rand
+```cpp
+template <typename... Parms>
+lua_Integer rand(lua_State *L, lua_Integer st_num, lua_Integer ed_num, Parms... parms);
+```
+### Args
++ st_num : 乱数の最小値
++ ed_num : 乱数の最大値
++ params : 可変長引数 obj.randと同様
+### Return
+生成された乱数(整数)
+
+## setoption
+```cpp
+template <typename... Parms>
+void setoption(lua_State *L, const std::string &name, Parms... parms);
+```
+### Args
++ name : オプション名
++ value : オプション値

@@ -1,5 +1,3 @@
-# Wrapper API
-
 ## effect
 ```cpp
 void aut::effect(lua_State *L, Parms... parms)

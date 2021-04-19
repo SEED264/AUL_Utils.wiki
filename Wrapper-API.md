@@ -104,3 +104,51 @@ void setoption(lua_State *L, const std::string &name, Parms... parms);
 ### Args
 + name : オプション名
 + value : オプション値
+
+## getoption
+```cpp
+lua_Integer getoption_track_mode(lua_State *L, lua_Integer value);
+```
+### Args
++ value	: トラックバーの番号
+### Return
+トラックバーの移動モード
+
+```cpp
+lua_Integer getoption_section_num(lua_State *L);
+```
+### Return
+オブジェクトの区間の数
+
+```cpp
+const char* getoption_script_name(lua_State *L, lua_Integer value = 0, bool skip = false);
+```
+### Args
++ value : フィルタ効果の上下の相対位置(0は自分/マイナスは上/プラスは下)
++ skip : 無効になっているフィルタ効果をスキップするか( true=する / false<デフォルト>=しない )
+### Return
+スクリプト名
+
+```cpp
+bool getoption_gui(lua_State *L);
+```
+### Return
+GUIの表示状態
+
+```cpp
+lua_Integer getoption_camera_mode(lua_State *L);
+```
+### Return
+カメラ制御状態
+
+```cpp
+CameraParam getoption_camera_param(lua_State *L);
+```
+### Return
+カメラのパラメータ
+
+```cpp
+bool getoption_multi_object(lua_State *L);
+```
+### Return
+個別オブジェクトが有効か
